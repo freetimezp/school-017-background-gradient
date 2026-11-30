@@ -1,11 +1,1414 @@
+/* =========================================
+   SCHOOL 017 — BACKGROUND GRADIENT
+========================================= */
+
+/* =========================================
+   01. ROOT & RESET
+========================================= */
+
+:root {
+    --bg: #f7f5ff;
+    --surface: #ffffff;
+    --surface-soft: #f0edff;
+
+    --text: #211b38;
+    --text-soft: #77718b;
+    --text-light: #a49db8;
+
+    --purple: #7558ff;
+    --purple-dark: #5638e8;
+    --pink: #ff718b;
+    --orange: #ffbd75;
+    --blue: #648cff;
+
+    --border: #e9e5f3;
+
+    --font-main: "DM Sans", sans-serif;
+    --font-display: "Space Grotesk", sans-serif;
+
+    --container: 1160px;
+
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 30px;
+
+    --shadow: 0 15px 45px rgba(55, 37, 110, 0.07);
+
+    --transition: 0.3s ease;
+}
+
 * {
-    padding: 0;
     margin: 0;
+    padding: 0;
     box-sizing: border-box;
-    list-style: none;
-    list-style-type: none;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    min-width: 320px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+body,
+button,
+input {
+    font-family: var(--font-main);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
 }
 
 a {
+    color: inherit;
     text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(117, 88, 255, 0.4);
+    outline-offset: 4px;
+}
+
+::selection {
+    background: var(--purple);
+    color: white;
+}
+
+/* =========================================
+   02. GLOBAL LAYOUT
+========================================= */
+
+main {
+    width: 100%;
+}
+
+.section {
+    width: min(var(--container), calc(100% - 48px));
+    margin-inline: auto;
+    padding-block: 110px;
+}
+
+.section-heading {
+    max-width: 650px;
+    margin-bottom: 48px;
+}
+
+.section-index {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+.section-heading p {
+    max-width: 540px;
+    margin-top: 18px;
+    color: var(--text-soft);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   03. HEADER
+========================================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background: rgba(247, 245, 255, 0.88);
+    border-bottom: 1px solid rgba(233, 229, 243, 0.8);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.header-inner {
+    width: min(var(--container), calc(100% - 48px));
+    height: 78px;
+    margin-inline: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.logo strong {
+    color: var(--purple);
+}
+
+.logo-mark {
+    width: 36px;
+    height: 36px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 11px;
+    background: var(--purple);
+    color: white;
+
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.main-nav a {
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 600;
+    transition: color var(--transition);
+}
+
+.main-nav a:hover {
+    color: var(--purple);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.lesson-number {
+    color: var(--text-light);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.roadmap-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 16px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.roadmap-link:hover {
+    border-color: var(--purple);
+    color: var(--purple);
+    transform: translateY(-2px);
+}
+
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.menu-toggle span {
+    width: 17px;
+    height: 2px;
+    background: var(--text);
+    transition: var(--transition);
+}
+
+.menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+}
+
+.mobile-nav {
+    display: none;
+    padding: 15px 24px 24px;
+    border-top: 1px solid var(--border);
+}
+
+.mobile-nav:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mobile-nav a {
+    padding: 13px 10px;
+    color: var(--text-soft);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.mobile-nav a:hover {
+    color: var(--purple);
+}
+
+/* =========================================
+   04. HERO
+========================================= */
+
+.hero {
+    width: min(var(--container), calc(100% - 48px));
+    min-height: 610px;
+    margin-inline: auto;
+
+    display: grid;
+    grid-template-columns: 1fr 0.95fr;
+    align-items: center;
+    gap: 60px;
+
+    padding-block: 85px 100px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 25px;
+
+    color: var(--text-soft);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.eyebrow-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--pink);
+    box-shadow: 0 0 0 5px rgba(255, 113, 139, 0.12);
+}
+
+.hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(55px, 7vw, 86px);
+    font-weight: 700;
+    line-height: 0.99;
+    letter-spacing: -5px;
+}
+
+.gradient-text {
+    display: inline-block;
+
+    background: linear-gradient(110deg, #7558ff 5%, #ff718b 55%, #ffbd75 100%);
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    max-width: 450px;
+    margin-top: 28px;
+
+    color: var(--text-soft);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+
+    margin-top: 35px;
+}
+
+.btn {
+    min-height: 50px;
+    padding: 0 23px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border-radius: 50px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--purple);
+    color: white;
+    box-shadow: 0 8px 22px rgba(117, 88, 255, 0.22);
+}
+
+.btn-primary:hover {
+    background: var(--purple-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(117, 88, 255, 0.3);
+}
+
+.btn-secondary {
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    border-color: var(--purple);
+    color: var(--purple);
+    transform: translateY(-3px);
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    margin-top: 55px;
+}
+
+.hero-meta span {
+    color: var(--text-light);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+}
+
+/* =========================================
+   05. HERO GRADIENT ARTWORK
+========================================= */
+
+.hero-visual {
+    position: relative;
+    min-height: 430px;
+
+    display: grid;
+    place-items: center;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    border-radius: 40px;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(255, 255, 255, 0.9),
+            transparent 35%
+        ),
+        linear-gradient(145deg, #eee9ff, #f8e8f4 55%, #fff0e1);
+}
+
+.hero-visual::before,
+.hero-visual::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+}
+
+.hero-visual::before {
+    width: 330px;
+    height: 330px;
+}
+
+.hero-visual::after {
+    width: 430px;
+    height: 430px;
+}
+
+.gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(1px);
+    mix-blend-mode: multiply;
+}
+
+.orb-one {
+    width: 270px;
+    height: 270px;
+
+    top: 15%;
+    left: 12%;
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #c8baff,
+        #7558ff 55%,
+        #5235d6
+    );
+
+    box-shadow: 0 30px 70px rgba(117, 88, 255, 0.25);
+}
+
+.orb-two {
+    width: 230px;
+    height: 230px;
+
+    right: 8%;
+    top: 30%;
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #ffc1cd,
+        #ff718b 55%,
+        #ed4b72
+    );
+
+    box-shadow: 0 30px 70px rgba(255, 113, 139, 0.2);
+}
+
+.orb-three {
+    width: 190px;
+    height: 190px;
+
+    bottom: 3%;
+    left: 35%;
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #ffe3a8,
+        #ffbd75 55%,
+        #ff925d
+    );
+
+    box-shadow: 0 30px 70px rgba(255, 189, 117, 0.2);
+}
+
+.hero-visual-label {
+    position: absolute;
+    bottom: 24px;
+    left: 27px;
+    right: 27px;
+
+    display: flex;
+    justify-content: space-between;
+
+    color: rgba(64, 47, 95, 0.6);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+/* =========================================
+   06. OVERVIEW CARDS
+========================================= */
+
+.overview {
+    padding-top: 70px;
+    border-top: 1px solid var(--border);
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.overview-card {
+    position: relative;
+    min-height: 300px;
+    padding: 28px;
+
+    overflow: hidden;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    transition: var(--transition);
+}
+
+.overview-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+}
+
+.overview-icon {
+    width: 45px;
+    height: 45px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--surface-soft);
+    border-radius: 14px;
+
+    color: var(--purple);
+    font-size: 22px;
+}
+
+.overview-card h3 {
+    margin-top: 24px;
+
+    font-family: var(--font-display);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.overview-card p {
+    max-width: 290px;
+    margin-top: 10px;
+
+    color: var(--text-soft);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.mini-gradient {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+
+    width: 90px;
+    height: 65px;
+
+    border-radius: 14px;
+    opacity: 0.9;
+}
+
+.mini-linear {
+    background: linear-gradient(135deg, #7558ff, #ff718b, #ffbd75);
+}
+
+.mini-radial {
+    background: radial-gradient(circle, #fff0a5, #ff718b, #7558ff);
+}
+
+.mini-multiple {
+    background:
+        radial-gradient(circle at 20% 20%, #ffbd75, transparent 55%),
+        radial-gradient(circle at 80% 80%, #7558ff, transparent 60%), #ff718b;
+}
+
+/* =========================================
+   07. LESSON LIST
+========================================= */
+
+.lessons {
+    border-top: 1px solid var(--border);
+}
+
+.lesson-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.lesson-card {
+    min-height: 115px;
+    padding: 22px;
+
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    align-items: center;
+    gap: 16px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+
+    transition: var(--transition);
+}
+
+.lesson-card:hover {
+    transform: translateX(5px);
+    border-color: rgba(117, 88, 255, 0.4);
+    box-shadow: var(--shadow);
+}
+
+.lesson-card-number {
+    width: 40px;
+    height: 40px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 12px;
+    background: var(--surface-soft);
+
+    color: var(--purple);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.lesson-card h3 {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.lesson-card p {
+    margin-top: 5px;
+    color: var(--text-soft);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.lesson-card-tag {
+    padding: 7px 10px;
+
+    background: #f7f5ff;
+    border-radius: 7px;
+
+    color: var(--purple);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   08. GRADIENT STUDIO
+========================================= */
+
+.studio {
+    width: 100%;
+    max-width: none;
+    padding-inline: max(24px, calc((100% - var(--container)) / 2));
+
+    background: #211b38;
+    color: white;
+}
+
+.studio .section-heading {
+    max-width: 700px;
+}
+
+.studio .section-index {
+    color: #b6a7ff;
+}
+
+.studio .section-heading p {
+    color: #aaa3bd;
+}
+
+.studio-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 25px;
+    align-items: stretch;
+}
+
+/* =========================================
+   09. STUDIO PREVIEW
+========================================= */
+
+.studio-preview-panel {
+    min-width: 0;
+    padding: 20px;
+
+    background: #302945;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+}
+
+.studio-preview-top,
+.preview-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: #aaa3bd;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.live-indicator {
+    color: #8ee7b1;
+    font-size: 9px;
+}
+
+.studio-preview {
+    min-height: 390px;
+    margin-block: 17px;
+
+    display: flex;
+    align-items: flex-end;
+
+    padding: 32px;
+
+    overflow: hidden;
+    border-radius: 15px;
+
+    background: linear-gradient(135deg, #7558ff, #ff718b, #ffbd75);
+
+    transition: background 0.25s ease;
+}
+
+.preview-content {
+    color: white;
+    text-shadow: 0 2px 15px rgba(0, 0, 0, 0.12);
+}
+
+.preview-content span {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.preview-content h3 {
+    margin-top: 12px;
+
+    font-family: var(--font-display);
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 0.98;
+    letter-spacing: -2px;
+}
+
+.preview-content p {
+    margin-top: 15px;
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+/* =========================================
+   10. STUDIO CONTROLS
+========================================= */
+
+.studio-controls {
+    padding: 25px;
+
+    background: #302945;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+}
+
+.control-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 28px;
+}
+
+.control-heading h3 {
+    font-family: var(--font-display);
+    font-size: 21px;
+}
+
+.control-heading button {
+    background: transparent;
+    border: none;
+    color: #b6a7ff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.control-heading button:hover {
+    color: white;
+}
+
+.control-group {
+    margin-top: 23px;
+}
+
+.control-group > label,
+.control-label label {
+    display: block;
+    color: #d8d2e5;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.control-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 13px;
+}
+
+.control-label output {
+    color: #b6a7ff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.type-switch {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+
+    margin-top: 10px;
+    padding: 5px;
+
+    background: #211b38;
+    border-radius: 11px;
+}
+
+.type-btn {
+    padding: 11px;
+
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+
+    color: #aaa3bd;
+    font-size: 11px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.type-btn.active {
+    background: var(--purple);
+    color: white;
+}
+
+.type-btn:not(.active):hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* =========================================
+   11. RANGE INPUT
+========================================= */
+
+input[type="range"] {
+    width: 100%;
+    height: 5px;
+    margin-top: 13px;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background: #514766;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    width: 17px;
+    height: 17px;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background: white;
+    border: 4px solid var(--purple);
+    border-radius: 50%;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 11px;
+    height: 11px;
+
+    background: white;
+    border: 4px solid var(--purple);
+    border-radius: 50%;
+}
+
+/* =========================================
+   12. COLOR INPUTS
+========================================= */
+
+.color-input {
+    min-height: 43px;
+    margin-top: 9px;
+    padding: 6px 11px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: #211b38;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+}
+
+.color-input input[type="color"] {
+    width: 28px;
+    height: 28px;
+    padding: 2px;
+
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.color-input input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.color-input input[type="color"]::-webkit-color-swatch {
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+}
+
+.color-input output {
+    color: #aaa3bd;
+    font-family: monospace;
+    font-size: 11px;
+}
+
+/* =========================================
+   13. PRESETS
+========================================= */
+
+.preset-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+
+    margin-top: 12px;
+}
+
+.preset-btn {
+    height: 48px;
+
+    border: 2px solid transparent;
+    border-radius: 10px;
+
+    transition: var(--transition);
+}
+
+.preset-btn:hover {
+    transform: translateY(-3px);
+}
+
+.preset-btn.active {
+    border-color: white;
+    box-shadow: 0 0 0 2px var(--purple);
+}
+
+.preset-sunset {
+    background: linear-gradient(135deg, #ff512f, #dd2476);
+}
+
+.preset-ocean {
+    background: linear-gradient(135deg, #2193b0, #6dd5ed);
+}
+
+.preset-candy {
+    background: linear-gradient(135deg, #c471f5, #fa71cd);
+}
+
+.preset-aurora {
+    background: linear-gradient(135deg, #00c9a7, #845ec2);
+}
+
+/* =========================================
+   14. GENERATED CODE PANEL
+========================================= */
+
+.code-panel {
+    margin-top: 20px;
+    padding: 22px 25px;
+
+    background: #171326;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 16px;
+}
+
+.code-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 20px;
+
+    color: #aaa3bd;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.code-panel-header button {
+    padding: 9px 15px;
+
+    background: #7558ff;
+    border: none;
+    border-radius: 8px;
+
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.code-panel-header button:hover {
+    background: #8b75ff;
+    transform: translateY(-2px);
+}
+
+.code-panel pre {
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.code-panel code {
+    color: #d9cfff;
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   15. TAKEAWAYS
+========================================= */
+
+.takeaways {
+    border-bottom: 1px solid var(--border);
+}
+
+.takeaway-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.takeaway-grid div {
+    padding: 21px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.takeaway-grid div:hover {
+    border-color: var(--purple);
+    color: var(--purple);
+}
+
+/* =========================================
+   16. FOOTER
+========================================= */
+
+.footer {
+    padding: 30px 24px;
+}
+
+.footer-inner {
+    width: min(var(--container), 100%);
+    margin-inline: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-inner span {
+    color: var(--text-light);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.footer-inner a {
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* =========================================
+   17. RESPONSIVE — TABLET
+========================================= */
+
+@media (max-width: 950px) {
+    .main-nav {
+        gap: 17px;
+    }
+
+    .hero {
+        gap: 30px;
+    }
+
+    .hero h1 {
+        font-size: clamp(52px, 7vw, 68px);
+    }
+
+    .hero-visual {
+        min-height: 370px;
+    }
+
+    .orb-one {
+        width: 210px;
+        height: 210px;
+    }
+
+    .orb-two {
+        width: 190px;
+        height: 190px;
+    }
+
+    .orb-three {
+        width: 150px;
+        height: 150px;
+    }
+
+    .studio-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .studio-preview {
+        min-height: 340px;
+    }
+}
+
+/* =========================================
+   18. RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+    .section {
+        width: calc(100% - 36px);
+        padding-block: 75px;
+    }
+
+    .header-inner {
+        width: calc(100% - 36px);
+        height: 68px;
+    }
+
+    .main-nav {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .lesson-number {
+        display: none;
+    }
+
+    .header-actions {
+        gap: 10px;
+    }
+
+    .hero {
+        width: calc(100% - 36px);
+
+        grid-template-columns: 1fr;
+        gap: 45px;
+
+        padding-block: 70px 65px;
+    }
+
+    .hero h1 {
+        font-size: clamp(54px, 12vw, 76px);
+        letter-spacing: -3.5px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-meta {
+        gap: 12px;
+        margin-top: 35px;
+    }
+
+    .hero-meta span {
+        font-size: 8px;
+    }
+
+    .hero-visual {
+        min-height: 350px;
+        border-radius: 25px;
+    }
+
+    .overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .overview-card {
+        min-height: 250px;
+    }
+
+    .lesson-list {
+        grid-template-columns: 1fr;
+    }
+
+    .lesson-card {
+        padding: 17px;
+        grid-template-columns: 38px 1fr;
+        gap: 12px;
+    }
+
+    .lesson-card-number {
+        width: 36px;
+        height: 36px;
+    }
+
+    .lesson-card-tag {
+        display: none;
+    }
+
+    .studio {
+        width: 100%;
+        padding-inline: 18px;
+    }
+
+    .studio-preview-panel,
+    .studio-controls {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .studio-preview {
+        min-height: 320px;
+        padding: 23px;
+    }
+
+    .preview-content h3 {
+        font-size: 46px;
+    }
+
+    .takeaway-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* =========================================
+   19. RESPONSIVE — SMALL MOBILE
+========================================= */
+
+@media (max-width: 420px) {
+    .logo {
+        font-size: 10px;
+        gap: 7px;
+    }
+
+    .logo-mark {
+        width: 32px;
+        height: 32px;
+    }
+
+    .roadmap-link {
+        padding: 9px 11px;
+        font-size: 10px;
+    }
+
+    .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .hero-visual {
+        min-height: 290px;
+    }
+
+    .orb-one {
+        width: 180px;
+        height: 180px;
+    }
+
+    .orb-two {
+        width: 155px;
+        height: 155px;
+    }
+
+    .orb-three {
+        width: 125px;
+        height: 125px;
+    }
+
+    .studio-preview {
+        min-height: 270px;
+    }
+
+    .preset-grid {
+        gap: 6px;
+    }
+}
+
+/* =========================================
+   20. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
 }

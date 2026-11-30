@@ -1,18 +1,515 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <title>Project</title>
-</head>
+        <meta name="theme-color" content="#f7f5ff" />
+        <meta
+            name="description"
+            content="Learn CSS linear gradients, radial gradients, color stops and background effects with interactive examples."
+        />
 
-<body>
-    start
+        <title>017 — Gradient Background | Frontend School</title>
 
-    <script src="./assets/js/main.js"></script>
-</body>
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
 
+        <!-- Styles -->
+        <link rel="stylesheet" href="./assets/css/style.css" />
+    </head>
+
+    <body>
+        <!-- =====================================
+            HEADER
+        ====================================== -->
+
+        <header class="header" id="top">
+            <div class="header-inner">
+                <a href="#top" class="logo">
+                    <span class="logo-mark">S.</span>
+                    <span>FRONTEND <strong>SCHOOL</strong></span>
+                </a>
+
+                <nav class="main-nav" aria-label="Main navigation">
+                    <a href="#overview">Overview</a>
+                    <a href="#lessons">Lessons</a>
+                    <a href="#studio">Gradient studio</a>
+                </nav>
+
+                <div class="header-actions">
+                    <span class="lesson-number">LESSON 017</span>
+
+                    <a
+                        href="https://freetimezp.github.io/roadmap-web-coding/"
+                        class="roadmap-link"
+                        target="_blank"
+                    >
+                        <span>←</span> Roadmap
+                    </a>
+
+                    <button
+                        class="menu-toggle"
+                        type="button"
+                        aria-label="Open navigation"
+                        aria-expanded="false"
+                        aria-controls="mobile-nav"
+                    >
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="mobile-nav" id="mobile-nav" hidden>
+                <a href="#overview">Overview</a>
+                <a href="#lessons">Lessons</a>
+                <a href="#studio">Gradient studio</a>
+                <a href="https://freetimezp.github.io/roadmap-web-coding/">
+                    Back to roadmap
+                </a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- =====================================
+                HERO
+            ====================================== -->
+
+            <section class="hero" id="home">
+                <div class="hero-content">
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        CSS FUNDAMENTALS / 017
+                    </div>
+
+                    <h1>
+                        Color has<br />
+                        <span class="gradient-text">no boundaries.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Learn how to create beautiful backgrounds using CSS
+                        gradients. From simple color transitions to complex
+                        radial compositions.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#lessons" class="btn btn-primary">
+                            Start learning <span>↗</span>
+                        </a>
+
+                        <a href="#studio" class="btn btn-secondary">
+                            Open gradient studio
+                        </a>
+                    </div>
+
+                    <div class="hero-meta">
+                        <span>08 LEARNING STEPS</span>
+                        <span>INTERACTIVE PLAYGROUND</span>
+                        <span>BEGINNER FRIENDLY</span>
+                    </div>
+                </div>
+
+                <div
+                    class="hero-visual"
+                    aria-label="Gradient color composition"
+                >
+                    <div class="gradient-orb orb-one"></div>
+                    <div class="gradient-orb orb-two"></div>
+                    <div class="gradient-orb orb-three"></div>
+
+                    <div class="hero-visual-label">
+                        <span>COLOR STUDY — 017</span>
+                        <span>01 / 08</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================
+                OVERVIEW
+            ====================================== -->
+
+            <section class="overview section" id="overview">
+                <div class="section-heading">
+                    <span class="section-index">01 / INTRODUCTION</span>
+                    <h2>What are CSS gradients?</h2>
+                    <p>
+                        Gradients allow you to display smooth transitions
+                        between two or more colors without using image files.
+                    </p>
+                </div>
+
+                <div class="overview-grid">
+                    <article class="overview-card">
+                        <div class="overview-icon">↗</div>
+                        <h3>Linear</h3>
+                        <p>
+                            Colors transition along a straight line. Control
+                            direction and angle.
+                        </p>
+                        <div class="mini-gradient mini-linear"></div>
+                    </article>
+
+                    <article class="overview-card">
+                        <div class="overview-icon">◎</div>
+                        <h3>Radial</h3>
+                        <p>
+                            Colors spread outward from a central point in a
+                            circular or elliptical shape.
+                        </p>
+                        <div class="mini-gradient mini-radial"></div>
+                    </article>
+
+                    <article class="overview-card">
+                        <div class="overview-icon">▤</div>
+                        <h3>Multiple layers</h3>
+                        <p>
+                            Combine several gradients to create complex
+                            background compositions.
+                        </p>
+                        <div class="mini-gradient mini-multiple"></div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- =====================================
+                LESSONS
+            ====================================== -->
+
+            <section class="lessons section" id="lessons">
+                <div class="section-heading">
+                    <span class="section-index">02 / LEARNING PATH</span>
+                    <h2>Explore gradients.</h2>
+                    <p>Follow each step and experiment with the examples.</p>
+                </div>
+
+                <div class="lesson-list">
+                    <article class="lesson-card" id="lesson-01">
+                        <span class="lesson-card-number">01</span>
+                        <div>
+                            <h3>Gradient fundamentals</h3>
+                            <p>
+                                Understand gradient functions and background
+                                syntax.
+                            </p>
+                        </div>
+                        <span class="lesson-card-tag">BASICS</span>
+                    </article>
+
+                    <article class="lesson-card" id="lesson-02">
+                        <span class="lesson-card-number">02</span>
+                        <div>
+                            <h3>Linear gradients</h3>
+                            <p>
+                                Explore directions, angles and color
+                                transitions.
+                            </p>
+                        </div>
+                        <span class="lesson-card-tag">LINEAR</span>
+                    </article>
+
+                    <article class="lesson-card" id="lesson-03">
+                        <span class="lesson-card-number">03</span>
+                        <div>
+                            <h3>Color stops</h3>
+                            <p>
+                                Control color positions and transition
+                                boundaries.
+                            </p>
+                        </div>
+                        <span class="lesson-card-tag">COLORS</span>
+                    </article>
+
+                    <article class="lesson-card" id="lesson-04">
+                        <span class="lesson-card-number">04</span>
+                        <div>
+                            <h3>Radial gradients</h3>
+                            <p>
+                                Control shape, size, position and color spread.
+                            </p>
+                        </div>
+                        <span class="lesson-card-tag">RADIAL</span>
+                    </article>
+
+                    <article class="lesson-card" id="lesson-05">
+                        <span class="lesson-card-number">05</span>
+                        <div>
+                            <h3>Multiple backgrounds</h3>
+                            <p>Layer multiple gradients into one background.</p>
+                        </div>
+                        <span class="lesson-card-tag">LAYERS</span>
+                    </article>
+
+                    <article class="lesson-card" id="lesson-06">
+                        <span class="lesson-card-number">06</span>
+                        <div>
+                            <h3>Repeating gradients</h3>
+                            <p>
+                                Create patterns using repeating gradient
+                                functions.
+                            </p>
+                        </div>
+                        <span class="lesson-card-tag">PATTERNS</span>
+                    </article>
+
+                    <article class="lesson-card" id="lesson-07">
+                        <span class="lesson-card-number">07</span>
+                        <div>
+                            <h3>Practical examples</h3>
+                            <p>
+                                Build gradient buttons, cards and hero sections.
+                            </p>
+                        </div>
+                        <span class="lesson-card-tag">PRACTICE</span>
+                    </article>
+
+                    <article class="lesson-card" id="lesson-08">
+                        <span class="lesson-card-number">08</span>
+                        <div>
+                            <h3>Gradient playground</h3>
+                            <p>Build your own gradients and generate CSS.</p>
+                        </div>
+                        <span class="lesson-card-tag">STUDIO</span>
+                    </article>
+                </div>
+            </section>
+
+            <!-- =====================================
+                INTERACTIVE GRADIENT STUDIO
+            ====================================== -->
+
+            <section class="studio section" id="studio">
+                <div class="section-heading">
+                    <span class="section-index">
+                        03 / INTERACTIVE EXPERIMENT
+                    </span>
+                    <h2>Gradient studio.</h2>
+                    <p>
+                        Experiment with colors, angles and gradient types. Watch
+                        your CSS background change in real time.
+                    </p>
+                </div>
+
+                <div class="studio-layout">
+                    <!-- Preview -->
+
+                    <div class="studio-preview-panel">
+                        <div class="studio-preview-top">
+                            <span>LIVE PREVIEW</span>
+                            <span class="live-indicator">● LIVE</span>
+                        </div>
+
+                        <div class="studio-preview" id="gradient-preview">
+                            <div class="preview-content">
+                                <span>GRADIENT / 017</span>
+                                <h3>Make it<br />colorful.</h3>
+                                <p>Your next background starts here.</p>
+                            </div>
+                        </div>
+
+                        <div class="preview-footer">
+                            <span>CSS BACKGROUND</span>
+                            <span id="preview-type">LINEAR</span>
+                        </div>
+                    </div>
+
+                    <!-- Controls -->
+
+                    <div class="studio-controls">
+                        <div class="control-heading">
+                            <h3>Customize</h3>
+                            <button type="button" id="reset-gradient">
+                                Reset ↺
+                            </button>
+                        </div>
+
+                        <!-- Gradient type -->
+
+                        <div class="control-group">
+                            <label>Gradient type</label>
+
+                            <div
+                                class="type-switch"
+                                role="group"
+                                aria-label="Gradient type"
+                            >
+                                <button
+                                    class="type-btn active"
+                                    type="button"
+                                    data-type="linear"
+                                    aria-pressed="true"
+                                >
+                                    Linear
+                                </button>
+
+                                <button
+                                    class="type-btn"
+                                    type="button"
+                                    data-type="radial"
+                                    aria-pressed="false"
+                                >
+                                    Radial
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Angle -->
+
+                        <div class="control-group" id="angle-control">
+                            <div class="control-label">
+                                <label for="gradient-angle">Angle</label>
+                                <output id="angle-value">135°</output>
+                            </div>
+
+                            <input
+                                type="range"
+                                id="gradient-angle"
+                                min="0"
+                                max="360"
+                                value="135"
+                            />
+                        </div>
+
+                        <!-- Color 1 -->
+
+                        <div class="control-group">
+                            <label for="color-one">First color</label>
+
+                            <div class="color-input">
+                                <input
+                                    type="color"
+                                    id="color-one"
+                                    value="#7558FF"
+                                />
+
+                                <output id="color-one-value">#7558FF</output>
+                            </div>
+                        </div>
+
+                        <!-- Color 2 -->
+
+                        <div class="control-group">
+                            <label for="color-two">Second color</label>
+
+                            <div class="color-input">
+                                <input
+                                    type="color"
+                                    id="color-two"
+                                    value="#FF718B"
+                                />
+
+                                <output id="color-two-value">#FF718B</output>
+                            </div>
+                        </div>
+
+                        <!-- Color 3 -->
+
+                        <div class="control-group">
+                            <label for="color-three">Third color</label>
+
+                            <div class="color-input">
+                                <input
+                                    type="color"
+                                    id="color-three"
+                                    value="#FFBD75"
+                                />
+
+                                <output id="color-three-value">#FFBD75</output>
+                            </div>
+                        </div>
+
+                        <!-- Presets -->
+
+                        <div class="control-group">
+                            <label>Quick presets</label>
+
+                            <div class="preset-grid">
+                                <button
+                                    class="preset-btn preset-sunset"
+                                    type="button"
+                                    data-preset="sunset"
+                                    aria-label="Sunset gradient"
+                                ></button>
+
+                                <button
+                                    class="preset-btn preset-ocean"
+                                    type="button"
+                                    data-preset="ocean"
+                                    aria-label="Ocean gradient"
+                                ></button>
+
+                                <button
+                                    class="preset-btn preset-candy"
+                                    type="button"
+                                    data-preset="candy"
+                                    aria-label="Candy gradient"
+                                ></button>
+
+                                <button
+                                    class="preset-btn preset-aurora"
+                                    type="button"
+                                    data-preset="aurora"
+                                    aria-label="Aurora gradient"
+                                ></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generated CSS -->
+
+                <div class="code-panel">
+                    <div class="code-panel-header">
+                        <span>GENERATED CSS</span>
+
+                        <button type="button" id="copy-gradient">
+                            Copy CSS
+                        </button>
+                    </div>
+
+                    <pre><code id="gradient-code">background: linear-gradient(135deg, #7558FF, #FF718B, #FFBD75);</code></pre>
+                </div>
+            </section>
+
+            <!-- =====================================
+                KEY TAKEAWAYS
+            ====================================== -->
+
+            <section class="takeaways section">
+                <div class="section-heading">
+                    <span class="section-index">04 / REMEMBER</span>
+                    <h2>What you've learned.</h2>
+                </div>
+
+                <div class="takeaway-grid">
+                    <div>01 — Gradients are generated with CSS functions.</div>
+                    <div>02 — Linear gradients use directions and angles.</div>
+                    <div>03 — Color stops control color positions.</div>
+                    <div>04 — Radial gradients spread from a center point.</div>
+                    <div>05 — Multiple gradients can be layered.</div>
+                </div>
+            </section>
+        </main>
+
+        <!-- =====================================
+            FOOTER
+        ====================================== -->
+
+        <footer class="footer">
+            <div class="footer-inner">
+                <span>FRONTEND SCHOOL / 017</span>
+                <span>LEARN · EXPERIMENT · CREATE</span>
+                <a href="#home">Back to top ↑</a>
+            </div>
+        </footer>
+
+        <!-- Scripts -->
+        <script src="./assets/js/main.js" defer></script>
+    </body>
 </html>
