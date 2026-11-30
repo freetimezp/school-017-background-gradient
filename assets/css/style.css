@@ -1412,3 +1412,893 @@ input[type="range"]::-moz-range-thumb {
         animation-iteration-count: 1 !important;
     }
 }
+
+/* =========================================
+   22. GRADIENT LEARNING LAB
+========================================= */
+
+.gradient-lab {
+    border-top: 1px solid var(--border);
+}
+
+.gradient-lab .section-heading {
+    margin-bottom: 60px;
+}
+
+/* =========================================
+   23. CONCEPT CARDS
+========================================= */
+
+.concept-card {
+    position: relative;
+
+    margin-bottom: 25px;
+    padding: 35px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    transition: border-color var(--transition);
+}
+
+.concept-card:hover {
+    border-color: rgba(117, 88, 255, 0.3);
+}
+
+.concept-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.concept-number {
+    width: 52px;
+    height: 52px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    background: linear-gradient(135deg, #7558ff, #a38fff);
+
+    border-radius: 15px;
+
+    color: white;
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.concept-category {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--purple);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.concept-header h3 {
+    font-family: var(--font-display);
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.concept-description {
+    max-width: 750px;
+    margin-top: 22px;
+
+    color: var(--text-soft);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   24. CONCEPT VISUALS
+========================================= */
+
+.concept-visual {
+    position: relative;
+    min-height: 180px;
+
+    display: grid;
+    place-items: center;
+
+    margin-top: 25px;
+
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.concept-visual > span {
+    color: white;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================
+   25. BASIC GRADIENT
+========================================= */
+
+.gradient-basic {
+    background: linear-gradient(110deg, #7558ff, #ff718b, #ffbd75);
+}
+
+/* =========================================
+   26. LINEAR GRADIENTS
+========================================= */
+
+.linear-examples {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+
+    margin-top: 25px;
+}
+
+.linear-example {
+    min-width: 0;
+}
+
+.linear-example .concept-visual {
+    min-height: 135px;
+    margin-top: 0;
+}
+
+.linear-example > span,
+.stop-example > span,
+.radial-example > span,
+.repeating-example > span {
+    display: block;
+    margin-top: 12px;
+
+    color: var(--text);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.linear-example > code {
+    display: inline-block;
+    margin-top: 5px;
+
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.linear-right {
+    background: linear-gradient(90deg, #7558ff, #ff718b);
+}
+
+.linear-bottom {
+    background: linear-gradient(180deg, #7558ff, #ff718b);
+}
+
+.linear-diagonal {
+    background: linear-gradient(135deg, #7558ff, #ff718b);
+}
+
+/* =========================================
+   27. COLOR STOPS
+========================================= */
+
+.stop-examples {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+
+    margin-top: 25px;
+}
+
+.stop-example .concept-visual {
+    min-height: 115px;
+    margin-top: 0;
+}
+
+.stop-even {
+    background: linear-gradient(90deg, #7558ff 0%, #ff718b 50%, #ffbd75 100%);
+}
+
+.stop-custom {
+    background: linear-gradient(
+        90deg,
+        #7558ff 0%,
+        #7558ff 20%,
+        #ff718b 65%,
+        #ffbd75 100%
+    );
+}
+
+.stop-hard {
+    background: linear-gradient(
+        90deg,
+        #7558ff 0%,
+        #7558ff 50%,
+        #ff718b 50%,
+        #ff718b 100%
+    );
+}
+
+/* =========================================
+   28. RADIAL GRADIENTS
+========================================= */
+
+.radial-examples {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+
+    margin-top: 25px;
+}
+
+.radial-example .concept-visual {
+    min-height: 150px;
+    margin-top: 0;
+}
+
+.radial-circle {
+    background: radial-gradient(circle, #ffbd75 0%, #ff718b 45%, #7558ff 100%);
+}
+
+.radial-ellipse {
+    background: radial-gradient(ellipse, #ffbd75 0%, #ff718b 45%, #7558ff 100%);
+}
+
+.radial-corner {
+    background: radial-gradient(
+        circle at top left,
+        #ffbd75 0%,
+        #ff718b 40%,
+        #7558ff 100%
+    );
+}
+
+/* =========================================
+   29. MULTIPLE GRADIENTS
+========================================= */
+
+.layered-gradient {
+    background:
+        radial-gradient(circle at 20% 20%, #ff718b, transparent 40%),
+        radial-gradient(circle at 80% 80%, #7558ff, transparent 45%),
+        linear-gradient(135deg, #211b38, #45316b);
+}
+
+/* =========================================
+   30. REPEATING GRADIENTS
+========================================= */
+
+.repeating-examples {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+
+    margin-top: 25px;
+}
+
+.repeating-example .concept-visual {
+    min-height: 170px;
+    margin-top: 0;
+}
+
+.repeating-linear {
+    background: repeating-linear-gradient(
+        45deg,
+        #7558ff 0px,
+        #7558ff 10px,
+        #ff718b 10px,
+        #ff718b 20px
+    );
+}
+
+.repeating-radial {
+    background: repeating-radial-gradient(
+        circle,
+        #7558ff 0px,
+        #7558ff 8px,
+        #ff718b 9px,
+        #ff718b 16px
+    );
+}
+
+/* =========================================
+   31. PRACTICAL EXAMPLES
+========================================= */
+
+.practical-examples {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+
+    margin-top: 25px;
+}
+
+.practical-demo {
+    min-width: 0;
+    min-height: 210px;
+    padding: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 22px;
+
+    background: #f7f5ff;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.practical-demo > span {
+    color: var(--text-light);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.demo-gradient-button {
+    padding: 13px 22px;
+
+    background: linear-gradient(120deg, #7558ff, #ff718b);
+
+    border: none;
+    border-radius: 50px;
+
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+
+    box-shadow: 0 8px 20px rgba(117, 88, 255, 0.22);
+
+    transition: var(--transition);
+}
+
+.demo-gradient-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(117, 88, 255, 0.32);
+}
+
+.demo-gradient-card {
+    width: 100%;
+    max-width: 185px;
+    min-height: 145px;
+    padding: 17px;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-direction: column;
+
+    border-radius: 12px;
+
+    color: white;
+
+    background:
+        radial-gradient(circle at top right, #ffbd75, transparent 65%),
+        linear-gradient(135deg, #7558ff, #45316b);
+
+    box-shadow: 0 10px 25px rgba(117, 88, 255, 0.15);
+}
+
+.demo-gradient-card small,
+.demo-gradient-card > span {
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.demo-gradient-card h4 {
+    font-family: var(--font-display);
+    font-size: 21px;
+    line-height: 1.05;
+}
+
+.demo-gradient-hero {
+    width: 100%;
+    max-width: 185px;
+    min-height: 145px;
+    padding: 18px;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+
+    border-radius: 12px;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(255, 189, 117, 0.9),
+            transparent 45%
+        ),
+        linear-gradient(135deg, #7558ff, #ff718b);
+}
+
+.demo-gradient-hero small {
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.demo-gradient-hero strong {
+    margin-top: 10px;
+
+    font-family: var(--font-display);
+    font-size: 30px;
+    line-height: 0.95;
+}
+
+/* =========================================
+   32. EXPLANATION & CODE
+========================================= */
+
+.concept-explanation {
+    margin-top: 30px;
+}
+
+.concept-explanation h4 {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.concept-explanation p {
+    margin-top: 8px;
+
+    color: var(--text-soft);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.concept-explanation code {
+    padding: 2px 5px;
+
+    background: #f0edff;
+    border-radius: 4px;
+
+    color: var(--purple-dark);
+    font-size: 12px;
+}
+
+.concept-code {
+    margin-top: 18px;
+    padding: 22px;
+
+    overflow-x: auto;
+
+    background: #211b38;
+    border-radius: 13px;
+
+    white-space: pre;
+}
+
+.concept-code code {
+    color: #e2d9ff;
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.concept-tip {
+    margin-top: 20px;
+    padding: 17px 20px;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    background: #f5f2ff;
+    border-left: 3px solid var(--purple);
+    border-radius: 0 10px 10px 0;
+}
+
+.concept-tip strong {
+    flex-shrink: 0;
+
+    color: var(--purple-dark);
+    font-size: 11px;
+}
+
+.concept-tip span {
+    color: var(--text-soft);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   33. FINISH CARD
+========================================= */
+
+.concept-finish {
+    position: relative;
+    padding: 55px 35px;
+
+    overflow: hidden;
+
+    background: #211b38;
+    border-radius: 22px;
+
+    color: white;
+    text-align: center;
+}
+
+.concept-finish .concept-category {
+    color: #b6a7ff;
+}
+
+.concept-finish h3 {
+    position: relative;
+    z-index: 1;
+
+    margin-top: 15px;
+
+    font-family: var(--font-display);
+    font-size: clamp(35px, 6vw, 55px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+.concept-finish p {
+    position: relative;
+    z-index: 1;
+
+    max-width: 500px;
+    margin: 17px auto 25px;
+
+    color: #aaa3bd;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.concept-finish .btn {
+    position: relative;
+    z-index: 1;
+}
+
+.finish-decoration {
+    position: absolute;
+    top: -150px;
+    right: -100px;
+
+    width: 350px;
+    height: 350px;
+
+    background: radial-gradient(
+        circle,
+        rgba(117, 88, 255, 0.45),
+        transparent 70%
+    );
+
+    pointer-events: none;
+}
+
+/* =========================================
+   34. LEARNING LAB RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+    .gradient-lab .section-heading {
+        margin-bottom: 40px;
+    }
+
+    .concept-card {
+        padding: 23px;
+        border-radius: 17px;
+    }
+
+    .concept-header {
+        gap: 13px;
+    }
+
+    .concept-number {
+        width: 44px;
+        height: 44px;
+        font-size: 16px;
+    }
+
+    .concept-header h3 {
+        font-size: 21px;
+    }
+
+    .concept-description {
+        font-size: 13px;
+    }
+
+    .linear-examples,
+    .stop-examples,
+    .radial-examples {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .linear-example:last-child,
+    .stop-example:last-child,
+    .radial-example:last-child {
+        grid-column: span 2;
+    }
+
+    .linear-example:last-child .concept-visual,
+    .stop-example:last-child .concept-visual,
+    .radial-example:last-child .concept-visual {
+        min-height: 120px;
+    }
+
+    .practical-examples {
+        grid-template-columns: 1fr;
+    }
+
+    .practical-demo {
+        min-height: 200px;
+    }
+
+    .repeating-examples {
+        grid-template-columns: 1fr;
+    }
+
+    .concept-code {
+        padding: 16px;
+    }
+
+    .concept-code code {
+        font-size: 10px;
+    }
+
+    .concept-tip {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .concept-finish {
+        padding: 45px 22px;
+    }
+}
+
+@media (max-width: 400px) {
+    .concept-card {
+        padding: 18px;
+    }
+
+    .concept-header h3 {
+        font-size: 18px;
+    }
+
+    .linear-examples,
+    .stop-examples,
+    .radial-examples {
+        grid-template-columns: 1fr;
+    }
+
+    .linear-example:last-child,
+    .stop-example:last-child,
+    .radial-example:last-child {
+        grid-column: auto;
+    }
+
+    .concept-visual {
+        min-height: 145px;
+    }
+}
+
+/* =========================================
+   35. INTERACTIVE EXPERIMENTS
+========================================= */
+
+.experiment {
+    margin-top: 28px;
+    padding: 22px;
+    background: #f4f1ff;
+    border: 1px solid #e5defe;
+    border-radius: 18px;
+}
+
+.experiment-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.experiment-label {
+    color: #7558ff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.experiment-value {
+    color: #211b38;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.experiment-preview {
+    width: 100%;
+    height: 180px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #ddd;
+    border: 1px solid rgba(33, 27, 56, 0.08);
+    transition: background 0.2s ease;
+}
+
+/* Controls */
+
+.experiment-control {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.experiment-control > span {
+    color: #514968;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.experiment-control input[type="range"] {
+    width: 100%;
+    accent-color: #7558ff;
+    cursor: pointer;
+}
+
+.experiment-control select {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 12px;
+    color: #211b38;
+    background: #fff;
+    border: 1px solid #ded7f3;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.experiment-selects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Layer toggles */
+
+.experiment-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin: 4px 0 18px;
+}
+
+.experiment-toggles label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #514968;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.experiment-toggles input {
+    width: 16px;
+    height: 16px;
+    accent-color: #7558ff;
+    cursor: pointer;
+}
+
+/* Generated CSS */
+
+.experiment-code {
+    display: block;
+    margin-top: 20px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    color: #d9ccff;
+    background: #211b38;
+    border-radius: 10px;
+    font-family: "Space Mono", monospace;
+    font-size: 0.72rem;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Practical UI example */
+
+.practical-preview {
+    display: flex;
+    min-height: 250px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 12px;
+    padding: 28px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, #ff512f, #dd2476);
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+.practical-eyebrow {
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+}
+
+.practical-preview h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.05;
+}
+
+.practical-preview p {
+    max-width: 360px;
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    opacity: 0.85;
+}
+
+.practical-preview button {
+    margin-top: 8px;
+    padding: 11px 18px;
+    color: #211b38;
+    background: #fff;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* Focus accessibility */
+
+.experiment input:focus-visible,
+.experiment select:focus-visible,
+.experiment button:focus-visible {
+    outline: 3px solid #7558ff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .experiment {
+        padding: 16px;
+    }
+
+    .experiment-selects {
+        grid-template-columns: 1fr;
+    }
+
+    .experiment-preview {
+        height: 150px;
+    }
+
+    .practical-preview {
+        min-height: 220px;
+        padding: 22px;
+    }
+
+    .experiment-toggles {
+        flex-direction: column;
+        gap: 12px;
+    }
+}

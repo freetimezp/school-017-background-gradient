@@ -444,3 +444,276 @@ document.addEventListener("DOMContentLoaded", () => {
 
     init();
 });
+
+/* =========================================
+   SCHOOL 017 — INTERACTIVE EXPERIMENTS
+   Part 05
+========================================= */
+
+(() => {
+    function initExperiments() {
+        const experiments = document.querySelectorAll("[data-experiment]");
+
+        if (!experiments.length) return;
+
+        const colors = {
+            violet: "#7558ff",
+            pink: "#ff718b",
+            orange: "#ffbd75",
+        };
+
+        const practicalGradients = {
+            sunset: "linear-gradient(135deg, #ff512f, #dd2476)",
+            ocean: "linear-gradient(135deg, #2193b0, #48b1bf, #6dd5ed)",
+            candy: "linear-gradient(135deg, #c471f5, #fa71cd, #7558ff)",
+        };
+
+        experiments.forEach((experiment) => {
+            const type = experiment.dataset.experiment;
+
+            const preview = experiment.querySelector("[data-preview]");
+            const code = experiment.querySelector("[data-code]");
+
+            if (!preview || !code) return;
+
+            const getControl = (name) => {
+                return experiment.querySelector(`[data-control="${name}"]`);
+            };
+
+            const getValue = (name) => {
+                return getControl(name)?.value;
+            };
+
+            const setOutput = (name, value) => {
+                const output = experiment.querySelector(
+                    `[data-output="${name}"]`,
+                );
+
+                if (output) output.textContent = value;
+            };
+
+            const updateCode = (value) => {
+                code.textContent = `background: ${value};`;
+            };
+
+            /* =================================
+               01. LINEAR GRADIENT
+            ================================= */
+
+            if (type === "linear") {
+                const angle = getControl("angle");
+
+                function updateLinear() {
+                    const value = Number(angle.value);
+
+                    const gradient =
+                        `linear-gradient(${value}deg, ` +
+                        `${colors.violet}, ` +
+                        `${colors.pink}, ` +
+                        `${colors.orange})`;
+
+                    preview.style.background = gradient;
+
+                    setOutput("angle", `${value}°`);
+                    updateCode(gradient);
+                }
+
+                angle.addEventListener("input", updateLinear);
+
+                updateLinear();
+            }
+
+            /* =================================
+               02. COLOR STOPS
+            ================================= */
+
+            if (type === "stops") {
+                const position = getControl("position");
+
+                function updateStops() {
+                    const value = Number(position.value);
+
+                    const gradient =
+                        `linear-gradient(90deg, ` +
+                        `${colors.violet} 0%, ` +
+                        `${colors.pink} ${value}%, ` +
+                        `${colors.orange} 100%)`;
+
+                    preview.style.background = gradient;
+
+                    setOutput("position", `${value}%`);
+                    updateCode(gradient);
+                }
+
+                position.addEventListener("input", updateStops);
+
+                updateStops();
+            }
+
+            /* =================================
+               03. RADIAL GRADIENT
+            ================================= */
+
+            if (type === "radial") {
+                const shape = getControl("shape");
+                const position = getControl("position");
+
+                function updateRadial() {
+                    const currentShape = shape.value;
+                    const currentPosition = position.value;
+
+                    const gradient =
+                        `radial-gradient(${currentShape} at ` +
+                        `${currentPosition}, ` +
+                        `${colors.violet}, ` +
+                        `${colors.pink}, ` +
+                        `${colors.orange})`;
+
+                    preview.style.background = gradient;
+
+                    setOutput(
+                        "shape",
+                        currentShape.charAt(0).toUpperCase() +
+                            currentShape.slice(1),
+                    );
+
+                    updateCode(gradient);
+                }
+
+                shape.addEventListener("change", updateRadial);
+                position.addEventListener("change", updateRadial);
+
+                updateRadial();
+            }
+
+            /* =================================
+               04. MULTIPLE GRADIENTS
+            ================================= */
+
+            if (type === "layers") {
+                const violet = getControl("violet");
+                const pink = getControl("pink");
+                const base = getControl("base");
+
+                function updateLayers() {
+                    const layers = [];
+
+                    if (violet.checked) {
+                        layers.push(
+                            "radial-gradient(circle at 20% 20%, " +
+                                "rgba(117, 88, 255, 0.95), transparent 45%)",
+                        );
+                    }
+
+                    if (pink.checked) {
+                        layers.push(
+                            "radial-gradient(circle at 80% 75%, " +
+                                "rgba(255, 113, 139, 0.9), transparent 45%)",
+                        );
+                    }
+
+                    if (base.checked) {
+                        layers.push(
+                            "linear-gradient(135deg, #211b38, #5638e8)",
+                        );
+                    } else {
+                        layers.push("#211b38");
+                    }
+
+                    const gradient = layers.join(", ");
+
+                    preview.style.background = gradient;
+                    updateCode(gradient);
+                }
+
+                [violet, pink, base].forEach((control) => {
+                    control.addEventListener("change", updateLayers);
+                });
+
+                updateLayers();
+            }
+
+            /* =================================
+               05. REPEATING GRADIENT
+            ================================= */
+
+            if (type === "repeating") {
+                const size = getControl("size");
+                const angle = getControl("angle");
+
+                function updateRepeating() {
+                    const stripeSize = Number(size.value);
+                    const currentAngle = Number(angle.value);
+                    const halfSize = stripeSize / 2;
+
+                    const gradient =
+                        `repeating-linear-gradient(` +
+                        `${currentAngle}deg, ` +
+                        `${colors.violet} 0 ${halfSize}px, ` +
+                        `${colors.pink} ${halfSize}px ${stripeSize}px)`;
+
+                    preview.style.background = gradient;
+
+                    setOutput("size", `${stripeSize}px`);
+                    updateCode(gradient);
+                }
+
+                size.addEventListener("input", updateRepeating);
+                angle.addEventListener("input", updateRepeating);
+
+                updateRepeating();
+            }
+
+            /* =================================
+               06. PRACTICAL GRADIENTS
+            ================================= */
+
+            if (type === "practical") {
+                const style = getControl("style");
+                const contrast = getControl("contrast");
+
+                function updatePractical() {
+                    const gradient = practicalGradients[style.value];
+
+                    const isLight = contrast.value === "light";
+
+                    preview.style.background = gradient;
+                    preview.style.color = isLight ? "#ffffff" : "#211b38";
+
+                    const button = preview.querySelector("button");
+
+                    if (button) {
+                        button.style.color = isLight ? "#211b38" : "#ffffff";
+
+                        button.style.background = isLight
+                            ? "#ffffff"
+                            : "#211b38";
+                    }
+
+                    setOutput("contrast", isLight ? "Light text" : "Dark text");
+
+                    updateCode(
+                        `${gradient}; color: ${
+                            isLight ? "#ffffff" : "#211b38"
+                        };`,
+                    );
+                }
+
+                style.addEventListener("change", updatePractical);
+                contrast.addEventListener("change", updatePractical);
+
+                updatePractical();
+            }
+        });
+
+        console.log("SCHOOL 017 — INTERACTIVE EXPERIMENTS READY");
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initExperiments, {
+            once: true,
+        });
+    } else {
+        initExperiments();
+    }
+})();

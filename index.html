@@ -281,6 +281,760 @@
             </section>
 
             <!-- =====================================
+                CSS GRADIENT LEARNING LAB
+            ====================================== -->
+
+            <section class="gradient-lab section" id="gradient-lab">
+                <div class="section-heading">
+                    <span class="section-index">03 / DEEP LEARNING</span>
+                    <h2>Understand every color.</h2>
+                    <p>
+                        Explore the most important CSS gradient techniques. Each
+                        example shows the visual result and the CSS responsible
+                        for creating it.
+                    </p>
+                </div>
+
+                <!-- =================================
+                    01. GRADIENT BASICS
+                ================================== -->
+
+                <article class="concept-card" id="concept-basics">
+                    <div class="concept-header">
+                        <span class="concept-number">01</span>
+
+                        <div>
+                            <span class="concept-category">FUNDAMENTALS</span>
+                            <h3>What is a gradient?</h3>
+                        </div>
+                    </div>
+
+                    <p class="concept-description">
+                        A CSS gradient creates a smooth transition between
+                        multiple colors. Unlike a regular background color,
+                        gradients are generated directly by the browser.
+                    </p>
+
+                    <div class="concept-visual gradient-basic">
+                        <span>COLOR TRANSITION</span>
+                    </div>
+
+                    <div class="concept-explanation">
+                        <h4>The basic syntax</h4>
+
+                        <p>
+                            The <code>background</code> property accepts
+                            gradient functions just like ordinary colors.
+                        </p>
+                    </div>
+
+                    <pre class="concept-code"><code>background: linear-gradient(
+    #7558FF,
+    #FF718B
+);</code></pre>
+
+                    <div class="concept-tip">
+                        <strong>Remember</strong>
+                        <span>
+                            Gradients are CSS images. You can use them with
+                            background, background-image and other
+                            image-compatible CSS properties.
+                        </span>
+                    </div>
+                </article>
+
+                <!-- =================================
+                    02. LINEAR GRADIENTS
+                ================================== -->
+
+                <article class="concept-card" id="concept-linear">
+                    <div class="concept-header">
+                        <span class="concept-number">02</span>
+
+                        <div>
+                            <span class="concept-category">DIRECTION</span>
+                            <h3>Linear gradients</h3>
+                        </div>
+                    </div>
+
+                    <p class="concept-description">
+                        A linear gradient transitions colors along a straight
+                        line. You can control its direction using keywords or
+                        degrees.
+                    </p>
+
+                    <div class="linear-examples">
+                        <div class="linear-example">
+                            <div class="concept-visual linear-right"></div>
+                            <span>TO RIGHT</span>
+                            <code>90deg</code>
+                        </div>
+
+                        <div class="linear-example">
+                            <div class="concept-visual linear-bottom"></div>
+                            <span>TO BOTTOM</span>
+                            <code>180deg</code>
+                        </div>
+
+                        <div class="linear-example">
+                            <div class="concept-visual linear-diagonal"></div>
+                            <span>DIAGONAL</span>
+                            <code>135deg</code>
+                        </div>
+                    </div>
+
+                    <div class="experiment" data-experiment="linear">
+                        <div class="experiment-header">
+                            <span class="experiment-label">
+                                LIVE EXPERIMENT
+                            </span>
+                            <span class="experiment-value" data-output="angle">
+                                135°
+                            </span>
+                        </div>
+
+                        <div
+                            class="experiment-preview"
+                            data-preview="linear"
+                        ></div>
+
+                        <label class="experiment-control">
+                            <span>Gradient angle</span>
+                            <input
+                                type="range"
+                                min="0"
+                                max="360"
+                                value="135"
+                                step="1"
+                                data-control="angle"
+                            />
+                        </label>
+
+                        <code class="experiment-code" data-code></code>
+                    </div>
+
+                    <div class="concept-explanation">
+                        <h4>Understanding the angle</h4>
+
+                        <p>
+                            0deg points upward, 90deg points right, 180deg
+                            points downward and 270deg points left.
+                        </p>
+                    </div>
+
+                    <pre class="concept-code"><code>/* Horizontal */
+background: linear-gradient(
+    90deg,
+    #7558FF,
+    #FF718B
+);
+
+/* Diagonal */
+background: linear-gradient(
+    135deg,
+    #7558FF,
+    #FF718B
+);</code></pre>
+
+                    <div class="concept-tip">
+                        <strong>Remember</strong>
+                        <span>
+                            You can use directions like to right, to left, to
+                            bottom and to top instead of numeric angles.
+                        </span>
+                    </div>
+                </article>
+
+                <!-- =================================
+                    03. COLOR STOPS
+                ================================== -->
+
+                <article class="concept-card" id="concept-stops">
+                    <div class="concept-header">
+                        <span class="concept-number">03</span>
+
+                        <div>
+                            <span class="concept-category">COLOR CONTROL</span>
+                            <h3>Color stops and positions</h3>
+                        </div>
+                    </div>
+
+                    <p class="concept-description">
+                        Color stops determine where individual colors appear in
+                        a gradient. You can position each color using
+                        percentages or other CSS length values.
+                    </p>
+
+                    <div class="stop-examples">
+                        <div class="stop-example">
+                            <div class="concept-visual stop-even"></div>
+                            <span>EVEN DISTRIBUTION</span>
+                        </div>
+
+                        <div class="stop-example">
+                            <div class="concept-visual stop-custom"></div>
+                            <span>CUSTOM POSITIONS</span>
+                        </div>
+
+                        <div class="stop-example">
+                            <div class="concept-visual stop-hard"></div>
+                            <span>HARD TRANSITIONS</span>
+                        </div>
+                    </div>
+
+                    <div class="experiment" data-experiment="stops">
+                        <div class="experiment-header">
+                            <span class="experiment-label"> LIVE </span>
+                            <span
+                                class="experiment-value"
+                                data-output="position"
+                            >
+                                50%
+                            </span>
+                        </div>
+
+                        <div
+                            class="experiment-preview"
+                            data-preview="stops"
+                        ></div>
+
+                        <label class="experiment-control">
+                            <span>Middle color position</span>
+                            <input
+                                type="range"
+                                min="10"
+                                max="90"
+                                value="50"
+                                step="1"
+                                data-control="position"
+                            />
+                        </label>
+
+                        <code class="experiment-code" data-code></code>
+                    </div>
+
+                    <div class="concept-explanation">
+                        <h4>Control the transition</h4>
+
+                        <p>
+                            Moving color stops closer together creates sharper
+                            transitions. Overlapping positions can create
+                            distinct color boundaries.
+                        </p>
+                    </div>
+
+                    <pre class="concept-code"><code>/* Custom positions */
+background: linear-gradient(
+    90deg,
+    #7558FF 0%,
+    #7558FF 20%,
+    #FF718B 65%,
+    #FFBD75 100%
+);
+
+/* Hard color boundary */
+background: linear-gradient(
+    90deg,
+    #7558FF 50%,
+    #FF718B 50%
+);</code></pre>
+
+                    <div class="concept-tip">
+                        <strong>Remember</strong>
+                        <span>
+                            Color stops are especially useful for creating
+                            progress bars, decorative backgrounds and sharp
+                            geometric color transitions.
+                        </span>
+                    </div>
+                </article>
+
+                <!-- =================================
+                    04. RADIAL GRADIENTS
+                ================================== -->
+
+                <article class="concept-card" id="concept-radial">
+                    <div class="concept-header">
+                        <span class="concept-number">04</span>
+
+                        <div>
+                            <span class="concept-category">SHAPE & SIZE</span>
+                            <h3>Radial gradients</h3>
+                        </div>
+                    </div>
+
+                    <p class="concept-description">
+                        Radial gradients spread outward from a central point.
+                        They are ideal for glowing effects, light sources and
+                        soft background compositions.
+                    </p>
+
+                    <div class="radial-examples">
+                        <div class="radial-example">
+                            <div class="concept-visual radial-circle"></div>
+                            <span>CIRCLE</span>
+                        </div>
+
+                        <div class="radial-example">
+                            <div class="concept-visual radial-ellipse"></div>
+                            <span>ELLIPSE</span>
+                        </div>
+
+                        <div class="radial-example">
+                            <div class="concept-visual radial-corner"></div>
+                            <span>POSITION</span>
+                        </div>
+                    </div>
+
+                    <div class="experiment" data-experiment="radial">
+                        <div class="experiment-header">
+                            <span class="experiment-label">
+                                LIVE EXPERIMENT
+                            </span>
+                            <span class="experiment-value" data-output="shape">
+                                Circle
+                            </span>
+                        </div>
+
+                        <div
+                            class="experiment-preview"
+                            data-preview="radial"
+                        ></div>
+
+                        <div class="experiment-selects">
+                            <label class="experiment-control">
+                                <span>Shape</span>
+                                <select data-control="shape">
+                                    <option value="circle">Circle</option>
+                                    <option value="ellipse">Ellipse</option>
+                                </select>
+                            </label>
+
+                            <label class="experiment-control">
+                                <span>Position</span>
+                                <select data-control="position">
+                                    <option value="center">Center</option>
+                                    <option value="top left">Top left</option>
+                                    <option value="top right">Top right</option>
+                                    <option value="bottom left">
+                                        Bottom left
+                                    </option>
+                                    <option value="bottom right">
+                                        Bottom right
+                                    </option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <code class="experiment-code" data-code></code>
+                    </div>
+
+                    <div class="concept-explanation">
+                        <h4>Shape and position</h4>
+
+                        <p>
+                            Use circle or ellipse to control the shape. Use at
+                            to move the gradient's center.
+                        </p>
+                    </div>
+
+                    <pre class="concept-code"><code>/* Circular */
+background: radial-gradient(
+    circle,
+    #FFBD75,
+    #FF718B,
+    #7558FF
+);
+
+/* Positioned */
+background: radial-gradient(
+    circle at top left,
+    #FFBD75,
+    transparent 65%
+);</code></pre>
+
+                    <div class="concept-tip">
+                        <strong>Remember</strong>
+                        <span>
+                            Radial gradients are excellent for creating ambient
+                            lighting and glowing elements without additional
+                            image assets.
+                        </span>
+                    </div>
+                </article>
+
+                <!-- =================================
+                    05. MULTIPLE BACKGROUNDS
+                ================================== -->
+
+                <article class="concept-card" id="concept-layers">
+                    <div class="concept-header">
+                        <span class="concept-number">05</span>
+
+                        <div>
+                            <span class="concept-category">LAYERING</span>
+                            <h3>Multiple gradients</h3>
+                        </div>
+                    </div>
+
+                    <p class="concept-description">
+                        CSS allows you to combine several background layers.
+                        Each gradient can have its own position, shape and color
+                        combination.
+                    </p>
+
+                    <div class="concept-visual layered-gradient">
+                        <span>COLOR COMPOSITION</span>
+                    </div>
+
+                    <div class="experiment" data-experiment="layers">
+                        <div class="experiment-header">
+                            <span class="experiment-label">
+                                LIVE EXPERIMENT
+                            </span>
+                            <span class="experiment-value">Toggle layers</span>
+                        </div>
+
+                        <div
+                            class="experiment-preview"
+                            data-preview="layers"
+                        ></div>
+
+                        <div class="experiment-toggles">
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    data-control="violet"
+                                    checked
+                                />
+                                <span>Violet glow</span>
+                            </label>
+
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    data-control="pink"
+                                    checked
+                                />
+                                <span>Pink glow</span>
+                            </label>
+
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    data-control="base"
+                                    checked
+                                />
+                                <span>Base gradient</span>
+                            </label>
+                        </div>
+
+                        <code class="experiment-code" data-code></code>
+                    </div>
+
+                    <div class="concept-explanation">
+                        <h4>Stacking backgrounds</h4>
+
+                        <p>
+                            Separate background layers using commas. The first
+                            layer appears above the following layers.
+                        </p>
+                    </div>
+
+                    <pre class="concept-code"><code>background:
+    radial-gradient(
+        circle at 20% 20%,
+        #FF718B,
+        transparent 40%
+    ),
+    radial-gradient(
+        circle at 80% 80%,
+        #7558FF,
+        transparent 45%
+    ),
+    linear-gradient(
+        135deg,
+        #211B38,
+        #45316B
+    );</code></pre>
+
+                    <div class="concept-tip">
+                        <strong>Remember</strong>
+                        <span>
+                            Transparent areas allow lower background layers to
+                            remain visible. This is the foundation of colorful
+                            mesh-style compositions.
+                        </span>
+                    </div>
+                </article>
+
+                <!-- =================================
+                    06. REPEATING GRADIENTS
+                ================================== -->
+
+                <article class="concept-card" id="concept-repeating">
+                    <div class="concept-header">
+                        <span class="concept-number">06</span>
+
+                        <div>
+                            <span class="concept-category">PATTERNS</span>
+                            <h3>Repeating gradients</h3>
+                        </div>
+                    </div>
+
+                    <p class="concept-description">
+                        Repeating gradients repeat their color-stop pattern
+                        across the background. They are useful for stripes,
+                        decorative patterns and textures.
+                    </p>
+
+                    <div class="repeating-examples">
+                        <div class="repeating-example">
+                            <div class="concept-visual repeating-linear"></div>
+                            <span>REPEATING LINEAR</span>
+                        </div>
+
+                        <div class="repeating-example">
+                            <div class="concept-visual repeating-radial"></div>
+                            <span>REPEATING RADIAL</span>
+                        </div>
+                    </div>
+
+                    <div class="experiment" data-experiment="repeating">
+                        <div class="experiment-header">
+                            <span class="experiment-label">
+                                LIVE EXPERIMENT
+                            </span>
+                            <span class="experiment-value" data-output="size">
+                                24px
+                            </span>
+                        </div>
+
+                        <div
+                            class="experiment-preview"
+                            data-preview="repeating"
+                        ></div>
+
+                        <label class="experiment-control">
+                            <span>Stripe size</span>
+                            <input
+                                type="range"
+                                min="8"
+                                max="60"
+                                value="24"
+                                step="1"
+                                data-control="size"
+                            />
+                        </label>
+
+                        <label class="experiment-control">
+                            <span>Angle</span>
+                            <input
+                                type="range"
+                                min="0"
+                                max="180"
+                                value="45"
+                                step="1"
+                                data-control="angle"
+                            />
+                        </label>
+
+                        <code class="experiment-code" data-code></code>
+                    </div>
+
+                    <div class="concept-explanation">
+                        <h4>Repeating color stops</h4>
+
+                        <p>
+                            The distance between the color stops determines the
+                            size of the repeated pattern.
+                        </p>
+                    </div>
+
+                    <pre class="concept-code"><code>/* Stripes */
+background: repeating-linear-gradient(
+    45deg,
+    #7558FF 0px,
+    #7558FF 10px,
+    #FF718B 10px,
+    #FF718B 20px
+);
+
+/* Circular pattern */
+background: repeating-radial-gradient(
+    circle,
+    #7558FF 0px,
+    #7558FF 8px,
+    #FF718B 9px,
+    #FF718B 16px
+);</code></pre>
+
+                    <div class="concept-tip">
+                        <strong>Remember</strong>
+                        <span>
+                            Repeating gradients can create patterns entirely
+                            with CSS, without downloading image files.
+                        </span>
+                    </div>
+                </article>
+
+                <!-- =================================
+                    07. PRACTICAL EXAMPLES
+                ================================== -->
+
+                <article class="concept-card" id="concept-practical">
+                    <div class="concept-header">
+                        <span class="concept-number">07</span>
+
+                        <div>
+                            <span class="concept-category">REAL PROJECTS</span>
+                            <h3>Gradients in real interfaces</h3>
+                        </div>
+                    </div>
+
+                    <p class="concept-description">
+                        Gradients are not just decorative backgrounds. They can
+                        create visual hierarchy, highlight important actions and
+                        give interface elements personality.
+                    </p>
+
+                    <div class="practical-examples">
+                        <div class="practical-demo">
+                            <span>BUTTON</span>
+                            <button class="demo-gradient-button" type="button">
+                                Explore more ↗
+                            </button>
+                        </div>
+
+                        <div class="practical-demo">
+                            <span>GRADIENT CARD</span>
+                            <div class="demo-gradient-card">
+                                <small>CREATIVE DESIGN</small>
+                                <h4>Think beyond<br />the ordinary.</h4>
+                                <span>CSS / 017</span>
+                            </div>
+                        </div>
+
+                        <div class="practical-demo">
+                            <span>HERO BACKGROUND</span>
+                            <div class="demo-gradient-hero">
+                                <small>NEW COLLECTION</small>
+                                <strong>Visual<br />freedom.</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="experiment" data-experiment="practical">
+                        <div class="experiment-header">
+                            <span class="experiment-label">
+                                DESIGN EXPERIMENT
+                            </span>
+                            <span class="experiment-value">
+                                Real UI example
+                            </span>
+                        </div>
+
+                        <div class="practical-preview" data-preview="practical">
+                            <span class="practical-eyebrow">
+                                GRADIENT DESIGN
+                            </span>
+                            <h3>Make it stand out.</h3>
+                            <p>Explore how color and contrast work together.</p>
+                            <button type="button">Explore project</button>
+                        </div>
+
+                        <div class="experiment-selects">
+                            <label class="experiment-control">
+                                <span>Gradient style</span>
+                                <select data-control="style">
+                                    <option value="sunset">Sunset</option>
+                                    <option value="ocean">Ocean</option>
+                                    <option value="candy">Candy</option>
+                                </select>
+                            </label>
+
+                            <label class="experiment-control">
+                                <span>Text contrast</span>
+                                <select data-control="contrast">
+                                    <option value="light">Light text</option>
+                                    <option value="dark">Dark text</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <code class="experiment-code" data-code></code>
+                    </div>
+
+                    <div class="concept-explanation">
+                        <h4>Think about contrast</h4>
+
+                        <p>
+                            Always check text readability over colorful
+                            backgrounds. Choose suitable foreground colors and
+                            maintain sufficient contrast.
+                        </p>
+                    </div>
+
+                    <pre class="concept-code"><code>/* Gradient button */
+background: linear-gradient(
+    120deg,
+    #7558FF,
+    #FF718B
+);
+
+border: none;
+border-radius: 50px;
+color: white;
+
+/* Gradient card */
+background:
+    radial-gradient(
+        circle at top right,
+        #FFBD75,
+        transparent 60%
+    ),
+    linear-gradient(
+        135deg,
+        #7558FF,
+        #45316B
+    );</code></pre>
+
+                    <div class="concept-tip">
+                        <strong>Remember</strong>
+                        <span>
+                            Use gradients with a clear purpose. They should
+                            improve the interface, not make important content
+                            harder to read.
+                        </span>
+                    </div>
+                </article>
+
+                <!-- =================================
+                    08. YOUR KNOWLEDGE
+                ================================== -->
+
+                <article class="concept-finish">
+                    <div class="finish-decoration"></div>
+
+                    <span class="concept-category">
+                        08 / READY TO EXPERIMENT?
+                    </span>
+
+                    <h3>Now it's your turn.</h3>
+
+                    <p>
+                        You understand the fundamentals. Open the Gradient
+                        Studio, combine colors and create your own CSS
+                        backgrounds.
+                    </p>
+
+                    <a href="#studio" class="btn btn-primary">
+                        Open Gradient Studio <span>↗</span>
+                    </a>
+                </article>
+            </section>
+
+            <!-- =====================================
                 INTERACTIVE GRADIENT STUDIO
             ====================================== -->
 
